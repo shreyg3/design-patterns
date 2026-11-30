@@ -15,24 +15,12 @@ public class Main {
 
         int choice = scanner.nextInt();
 
-        String paymentType;
-
-        switch (choice) {
-            case 1:
-                paymentType = "CREDIT_CARD";
-                break;
-
-            case 2:
-                paymentType = "UPI";
-                break;
-
-            case 3:
-                paymentType = "WALLET";
-                break;
-
-            default:
-                throw new IllegalArgumentException("Invalid choice");
-        }
+        String paymentType = switch (choice) {
+            case 1 -> "CREDIT_CARD";
+            case 2 -> "UPI";
+            case 3 -> "WALLET";
+            default -> throw new IllegalArgumentException("Invalid choice");
+        };
 
         // Dynamically select the strategy
         PaymentStrategy strategy =
